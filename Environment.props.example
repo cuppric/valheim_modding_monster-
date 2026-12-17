@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy this file to Environment.props (git-ignored) and uncomment what you need.
+     Most setups need nothing here: Jotunn finds a Steam install of Valheim on its own. -->
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- Base Valheim folder -->
+    <!-- <VALHEIM_INSTALL>C:\Program Files (x86)\Steam\steamapps\common\Valheim</VALHEIM_INSTALL> -->
+
+    <!-- BepInEx folder, defaults to $(VALHEIM_INSTALL)\BepInEx -->
+    <!-- <BEPINEX_PATH>$(VALHEIM_INSTALL)\BepInEx</BEPINEX_PATH> -->
+
+    <!-- Where Debug builds are copied, defaults to $(VALHEIM_INSTALL)\BepInEx\plugins.
+         Point this at an r2modman profile's plugins folder if you test through r2modman. -->
+    <!-- <MOD_DEPLOYPATH>$(VALHEIM_INSTALL)\BepInEx\plugins</MOD_DEPLOYPATH> -->
+  </PropertyGroup>
+</Project>

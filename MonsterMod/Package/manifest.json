@@ -1,0 +1,10 @@
+{
+  "name": "MonsterMod",
+  "description": "New creatures for Valheim.",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/cuppric/valheim_modding_monster-",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2333",
+    "ValheimModding-Jotunn-2.30.3"
+  ]
+}

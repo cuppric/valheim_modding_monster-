@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- true: Jotunn's prebuild task publicizes the Valheim assemblies on build
+         (needs VALHEIM_INSTALL, which is found automatically or set in Environment.props). -->
+    <ExecutePrebuild>true</ExecutePrebuild>
+  </PropertyGroup>
+</Project>
