@@ -1,24 +1,23 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Jotunn.Configs;
 using Jotunn.Entities;
 using Jotunn.Managers;
-using Jotunn.Utils;
+using MonsterMod.Assets;
 using UnityEngine;
 using Logger = Jotunn.Logger;
 
 namespace MonsterMod.Creatures
 {
     /// <summary>
-    ///     Loads the AssetBundles embedded in the plugin dll and registers every creature in
+    ///     Loads creature prefabs from the embedded AssetBundles and registers every creature in
     ///     <see cref="CreatureRegistry" /> with Jotunn's <see cref="CreatureManager" />.
     /// </summary>
     internal static class CreatureLoader
     {
         /// <summary>Default bundle name; matches the AssetBundle label used in MonsterModUnity.</summary>
-        public const string DefaultBundle = "monsters";
+        public const string DefaultBundle = MonsterAssets.DefaultBundle;
 
         public static void LoadAll(CustomLocalization localization)
         {
@@ -36,33 +35,23 @@ namespace MonsterMod.Creatures
 
         private static void LoadBundle(string bundleName, List<CreatureDefinition> definitions, CustomLocalization localization)
         {
-            // Pass our own assembly explicitly so Jotunn never guesses the wrong one.
-            AssetBundle bundle = AssetUtils.LoadAssetBundleFromResources(bundleName, Assembly.GetExecutingAssembly());
+            // The bundle stays open: items and animation clips are loaded from it later in startup.
+            AssetBundle bundle = MonsterAssets.GetBundle(bundleName);
             if (bundle == null)
             {
-                Logger.LogWarning($"AssetBundle '{bundleName}' is not embedded. Build it from MonsterModUnity " +
-                                  "(MonsterMod > Build AssetBundles) and rebuild the plugin.");
                 return;
             }
 
-            try
+            foreach (var def in definitions)
             {
-                foreach (var def in definitions)
+                try
                 {
-                    try
-                    {
-                        Register(bundle, def, localization);
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogWarning($"Could not add creature '{def.PrefabName}': {ex}");
-                    }
+                    Register(bundle, def, localization);
                 }
-            }
-            finally
-            {
-                // Keep the loaded prefabs, drop the bundle's file data.
-                bundle.Unload(false);
+                catch (Exception ex)
+                {
+                    Logger.LogWarning($"Could not add creature '{def.PrefabName}': {ex}");
+                }
             }
         }
 
