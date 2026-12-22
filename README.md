@@ -8,6 +8,8 @@ MonsterMod.sln
 MonsterMod/                  C# plugin (net48, Jotunn via NuGet)
   MonsterMod.cs              BepInEx plugin entry point
   Creatures/                 CreatureRegistry (what to add) + CreatureLoader (how)
+  Items/                     ItemRegistry: creature drops and the gear crafted from them
+  Animations/                custom player animations for weapons (+ mm_clips console command)
   AssetBundles/              bundles built by Unity, embedded into MonsterMod.dll
   Package/                   Thunderstore manifest + icon, zipped on Release builds
 MonsterModUnity/             Unity 6000.0.61f1 project for models, prefabs, animations
@@ -53,6 +55,17 @@ so script references in prefabs stay stable across machines. Do not import those
    `spawn MM_YourCreature` in the dev console (`devcommands`) spawns it.
 
 Commit the built bundles in `MonsterMod/AssetBundles/` so the plugin also builds on machines without Unity.
+
+## Adding a drop or a weapon
+
+1. Add an `ItemDefinition` to `MonsterMod/Items/ItemRegistry.cs` with a name token, recipe and stats.
+   Set `PlaceholderClone` to a similar vanilla item so it works in game before its model exists; once a prefab
+   with the same name is in the `monsters` bundle, that one is used instead.
+2. Add a `DropConfig` for it to the creature in `CreatureRegistry.cs`.
+3. For a weapon with its own animations, map vanilla clips to yours in
+   `MonsterMod/Animations/WeaponAnimationOverrides.cs` (`mm_clips` in the console lists the vanilla names).
+
+Worked example: [docs/lindworm-gauntlet.md](docs/lindworm-gauntlet.md).
 
 ## Releasing
 
