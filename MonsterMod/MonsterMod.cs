@@ -33,7 +33,20 @@ namespace MonsterMod
             CreatureLoader.LoadAll(Localization);
 
             // Custom player animations for weapons (see Animations/WeaponAnimationOverrides.cs).
-            new Harmony(PluginGUID).PatchAll(typeof(WeaponAnimationOverrides));
+            GauntletDash.Init(Config);
+            var harmony = new Harmony(PluginGUID);
+            foreach (var patches in new[] { typeof(WeaponAnimationOverrides), typeof(GauntletDash) })
+            {
+                try
+                {
+                    harmony.PatchAll(patches);
+                }
+                catch (System.Exception ex)
+                {
+                    // A game update that renames a patched method should cost one feature, not the whole mod.
+                    Jotunn.Logger.LogError($"Could not apply {patches.Name}: {ex.Message}");
+                }
+            }
             CommandManager.Instance.AddConsoleCommand(new ListClipsCommand());
         }
     }

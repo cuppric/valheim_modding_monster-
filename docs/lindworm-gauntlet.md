@@ -13,9 +13,28 @@ Kill a lindworm (Plains, tar pits) → **Lindworm bone knife** (1–2, more from
 | Gauntlets | `MM_LindwormGauntlet`, two-handed fist weapon (Fists skill) |
 | Recipe | Forge lvl 3: 6 bone knife, 10 black metal, 8 linen thread, 2 lox pelt (+3/+5/+4/+1 per upgrade) |
 | Damage | Flesh Rippers ×1.2 slash, +20 pierce (+4 per level) |
+| Special | Middle mouse (secondary attack), "Wyrm's wake": 360° sweep, 3.2 m, 2.5× damage, 2× stagger, 40 stamina |
+| Dash | Block + Ctrl (or block + jump) while equipped, "Coil dash": the dodge, 2× distance, +5 stamina, no crouch |
 
 Code: `MonsterMod/Items/ItemRegistry.cs` (items, recipe, stats), `MonsterMod/Creatures/CreatureRegistry.cs`
 (lindworm drop table), `MonsterMod/Animations/WeaponAnimationOverrides.cs` (custom animations).
+
+## Moveset
+
+Interactive preview of the moves, timings and VFX: https://claude.ai/artifact/1uEx1Yj9EJZtVZVZUi77gG
+(model v2 and the page's files: project files `lindworm/gauntlet/v2/`).
+
+| Move | Input | Wind-up / active / recovery (frames at 30 fps) | Notes |
+|---|---|---|---|
+| Fang hook | Left click, hit 1 | 8 / 4 / 12 | right flat hook, edge leading |
+| Backhand rend | Left click, hit 2 | 7 / 4 / 14 | left rising backhand, rear blade cuts too |
+| Worm's fall | Left click, hit 3 | 15 / 5 / 18 | hop + crossing double rake, ground shockwave |
+| Wyrm's wake | Middle mouse | 18 / 21 / 22 | charge, 1.5-turn spinning advance, X-slash crescent wave + ice fangs |
+| Coil dash | Ctrl + right mouse | 2 / 8 / 8 | low burst, afterimages, dodge i-frames |
+
+The dash settings (key, distance, extra stamina) are in the BepInEx config, section "Fang gauntlets".
+`Animations/GauntletDash.cs` hooks the dodge; the member names it patches (`Player.Dodge`, `Player.UpdateDodge`,
+`Character.AddRootMotion`, `m_queuedDodgeTimer`) are from memory of the game code, so the first build confirms them.
 
 ## What works before any art exists
 

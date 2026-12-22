@@ -63,17 +63,30 @@ namespace MonsterMod.Items
                 },
                 Tweak = shared =>
                 {
-                    // One tier above Flesh Rippers (Mountains): a bit more slash, plus pierce from the knife points.
+                    // One tier above Flesh Rippers (Mountains): a bit more slash, plus pierce from the seax points.
                     shared.m_damages.m_slash *= 1.2f;
                     shared.m_damages.m_pierce += 20f;
                     shared.m_damagesPerLevel.m_pierce += 4f;
+
+                    // Special (middle mouse = Valheim's secondary attack): "Wyrm's wake", a spinning 360° sweep.
+                    // The crescent wave and ice fangs are VFX/projectile prefabs that come with the bundle.
+                    var special = shared.m_secondaryAttack;
+                    if (special != null)
+                    {
+                        special.m_attackType = Attack.AttackType.Horizontal;
+                        special.m_attackAngle = 360f;
+                        special.m_attackRange = 3.2f;
+                        special.m_damageMultiplier = 2.5f;
+                        special.m_staggerMultiplier = 2f;
+                        special.m_attackStamina = 40f;
+                    }
                 },
                 Translations =
                 {
                     ["English"] = new Dictionary<string, string>
                     {
                         { "item_mm_lindwormgauntlet", "Lindworm fang gauntlets" },
-                        { "item_mm_lindwormgauntlet_desc", "Black metal gauntlets with lindworm bone knives riveted along the forearm. Strike like the worm strikes." },
+                        { "item_mm_lindwormgauntlet_desc", "Seax blades of lindworm bone strapped along the forearms, their edges still burning with the worm's cold light. Block and press Ctrl to dash." },
                     },
                 },
             },
